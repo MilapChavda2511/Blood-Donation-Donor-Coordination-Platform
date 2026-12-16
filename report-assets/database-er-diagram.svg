@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title description">
+  <title id="title">LifeLink core database entity relationship diagram</title>
+  <desc id="description">Users relate to donor profiles, blood requests, and offers. Blood requests and donor profiles relate to offers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d84c67"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { fill: #1c2b43; font: 700 28px "Segoe UI", Arial, sans-serif; }
+      .subtitle { fill: #66748a; font: 15px "Segoe UI", Arial, sans-serif; }
+      .card { fill: #fff; stroke: #dce3ed; stroke-width: 2; }
+      .head { fill: #263852; }
+      .entity { fill: #fff; font: 700 17px "Segoe UI", Arial, sans-serif; letter-spacing: .5px; }
+      .field { fill: #35435a; font: 14px "Segoe UI", Arial, sans-serif; }
+      .key { fill: #b5324e; font: 700 11px "Segoe UI", Arial, sans-serif; }
+      .note { fill: #66748a; font: 12px "Segoe UI", Arial, sans-serif; }
+      .rel { fill: none; stroke: #d84c67; stroke-width: 3; marker-end: url(#arrow); }
+      .reltext { fill: #9e2c47; font: 700 12px "Segoe UI", Arial, sans-serif; }
+      .footer { fill: #4b5a70; font: 13px "Segoe UI", Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="850" rx="18"/>
+  <text class="title" x="40" y="52">LifeLink database ER diagram</text>
+  <text class="subtitle" x="40" y="80">Core relational tables, primary keys (PK), foreign keys (FK), and one-to-many relationships</text>
+
+  <g>
+    <rect class="card" x="40" y="120" width="320" height="255" rx="12"/>
+    <path class="head" d="M52 120h296a12 12 0 0 1 12 12v44H40v-44a12 12 0 0 1 12-12z"/>
+    <text class="entity" x="60" y="155">USERS</text>
+    <text class="field" x="60" y="202">id</text><text class="key" x="300" y="202">PK</text>
+    <text class="field" x="60" y="230">name, email (unique)</text>
+    <text class="field" x="60" y="258">password, is_admin</text>
+    <text class="field" x="60" y="286">email_verified_at</text>
+    <text class="field" x="60" y="314">created_at, updated_at</text>
+    <text class="note" x="60" y="347">Account and administrator identity</text>
+  </g>
+
+  <g>
+    <rect class="card" x="465" y="120" width="340" height="285" rx="12"/>
+    <path class="head" d="M477 120h316a12 12 0 0 1 12 12v44H465v-44a12 12 0 0 1 12-12z"/>
+    <text class="entity" x="485" y="155">DONORS</text>
+    <text class="field" x="485" y="202">id</text><text class="key" x="745" y="202">PK</text>
+    <text class="field" x="485" y="230">user_id</text><text class="key" x="745" y="230">FK, nullable</text>
+    <text class="field" x="485" y="258">name, blood_group, city, area</text>
+    <text class="field" x="485" y="286">age, phone, available, verified</text>
+    <text class="field" x="485" y="314">directory_consent</text>
+    <text class="field" x="485" y="342">email_reminders, reminder_interval_days</text>
+    <text class="field" x="485" y="370">availability_reviewed_at, next_reminder_at</text>
+    <text class="note" x="485" y="393">One account may own multiple profiles</text>
+  </g>
+
+  <g>
+    <rect class="card" x="40" y="520" width="365" height="270" rx="12"/>
+    <path class="head" d="M52 520h341a12 12 0 0 1 12 12v44H40v-44a12 12 0 0 1 12-12z"/>
+    <text class="entity" x="60" y="555">BLOOD_REQUESTS</text>
+    <text class="field" x="60" y="602">id</text><text class="key" x="345" y="602">PK</text>
+    <text class="field" x="60" y="630">user_id</text><text class="key" x="345" y="630">FK, nullable</text>
+    <text class="field" x="60" y="658">patient, blood_group, hospital, city</text>
+    <text class="field" x="60" y="686">units, urgency, needed_by, status</text>
+    <text class="field" x="60" y="714">verification_status, fulfilled_at</text>
+    <text class="field" x="60" y="742">created_at, updated_at</text>
+    <text class="note" x="60" y="773">Public output hides patient and owner fields</text>
+  </g>
+
+  <g>
+    <rect class="card" x="825" y="390" width="335" height="400" rx="12"/>
+    <path class="head" d="M837 390h311a12 12 0 0 1 12 12v44H825v-44a12 12 0 0 1 12-12z"/>
+    <text class="entity" x="845" y="425">BLOOD_REQUEST_RESPONSES</text>
+    <text class="field" x="845" y="472">id</text><text class="key" x="1100" y="472">PK</text>
+    <text class="field" x="845" y="500">blood_request_id</text><text class="key" x="1100" y="500">FK</text>
+    <text class="field" x="845" y="528">user_id</text><text class="key" x="1100" y="528">FK</text>
+    <text class="field" x="845" y="556">donor_id</text><text class="key" x="1100" y="556">FK, nullable</text>
+    <text class="field" x="845" y="584">units_offered, units_accepted</text>
+    <text class="field" x="845" y="612">status, accepted_at</text>
+    <text class="field" x="845" y="640">contact_sharing_consent</text>
+    <text class="field" x="845" y="668">created_at, updated_at</text>
+    <text class="note" x="845" y="704">One row represents an offer</text>
+    <text class="note" x="845" y="726">Required request and user; donor may be</text>
+    <text class="note" x="845" y="746">null on older records</text>
+    <text class="note" x="845" y="772">Request deletion cascades to its offers</text>
+  </g>
+
+  <path class="rel" d="M360 225 H465"/>
+  <text class="reltext" x="367" y="211">owns</text>
+  <text class="reltext" x="368" y="246">0..*</text>
+
+  <path class="rel" d="M200 375 V520"/>
+  <text class="reltext" x="213" y="430">posts</text>
+  <text class="reltext" x="213" y="449">0..*</text>
+
+  <path class="rel" d="M360 315 L420 445 H760 L825 465"/>
+  <text class="reltext" x="565" y="434">submits offers</text>
+
+  <path class="rel" d="M635 405 V465 H790 V565 H825"/>
+  <text class="reltext" x="660" y="458">selected donor</text>
+
+  <path class="rel" d="M405 670 H825"/>
+  <text class="reltext" x="565" y="657">receives offers</text>
+
+  <text class="footer" x="40" y="825">Nullable ownership fields preserve older community records; foreign-key delete behavior is described in the schema notes.</text>
+</svg>
